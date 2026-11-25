@@ -1,4 +1,3 @@
-# Deploy
 ## Variáveis de ambiente adicionadas (autenticação, CORS e monitoramento)
 
 Configuradas no Railway (serviço do back-end → Variables).
