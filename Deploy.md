@@ -1,6 +1,48 @@
 # Deploy
+## Variáveis de ambiente adicionadas (autenticação, CORS e monitoramento)
 
-## Variáveis de ambiente
+Configuradas no Railway (serviço do back-end → Variables).
+
+| Variável | Obrigatória | Descrição | Exemplo |
+|---|---|---|---|
+| `JWT_SECRET` | Sim | Segredo de assinatura dos tokens de login. Mínimo de 16 caracteres; recomendado 32 ou mais. Sem ele (ou com valor curto), o login retorna erro 500. | (gerado, ver abaixo) |
+| `WHATSAPP_OWNER_ID` | Sim | Clínica (`ownerId`) à qual o webhook do WhatsApp atribui as mensagens recebidas. | `owner-teste-001` |
+| `CORS_ORIGINS` | Não | Origens autorizadas a chamar a API, separadas por vírgula. Se ausente, usa `https://almia.pro`, `https://www.almia.pro` e `http://localhost:5173`. | `https://almia.pro,https://www.almia.pro` |
+| `NEW_RELIC_LICENSE_KEY` | Não* | Chave INGEST - LICENSE do New Relic. Sem ela, o agente de monitoramento não é iniciado. | (chave de 40 caracteres) |
+| `NEW_RELIC_APP_NAME` | Não* | Nome do app no painel do New Relic. | `almia-api` |
+| `NEW_RELIC_NO_CONFIG_FILE` | Não* | Configura o agente apenas por variáveis de ambiente. | `true` |
+| `NEW_RELIC_LOG` | Não* | Envia o log do agente para a saída padrão (visível nos logs do Railway). | `stdout` |
+
+\* Necessárias apenas para ativar o monitoramento.
+
+### Gerar o `JWT_SECRET`
+```bash
+node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
+```
+
+### Variável do front-end (build)
+| Variável | Descrição |
+|---|---|
+| `VITE_API_URL` | URL pública do back-end, incorporada ao bundle na hora do build. Definida em `client/.env.production` e no passo de build do workflow `ci.yml`. Se estiver errada, o login não funciona. |
+
+### Primeiro acesso
+Não há cadastro pela interface. O primeiro usuário gestor é criado por script, com acesso ao banco:
+
+```bash
+cd server
+node scripts/criarUsuario.js "Nome" email@exemplo.com "senha-com-8-ou-mais" gestor
+```
+
+Para redefinir uma senha:
+
+```bash
+node scripts/redefinirSenha.js email@exemplo.com "nova-senha"
+```
+
+### Verificação pós-deploy
+1. `GET https://<url-do-backend>/api/health` retorna `200` com `"banco": "conectado"`.
+2. O login em `almia.pro` funciona.
+3. O app `almia-api` aparece em APM & Services no New Relic.
 
 ### Back-end (Railway)
 
