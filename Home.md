@@ -8,7 +8,7 @@ CRM com inteligência artificial para clínicas. Recebe as mensagens dos pacient
 
 ## Problema
 
-Clínicas médias perdem pacientes por demora no atendimento pelo WhatsApp: perguntas repetitivas sobre horários, convênios e valores, e agendamentos feitos à mão. O Almia automatiza o que é repetitivo e mantém o humano nos casos que exigem atenção, como sintomas e reclamações.
+Clínicas médias perdem pacientes por demora no atendimento pelo WhatsApp: perguntas repetitivas sobre horários, convênios e valores, e agendamentos feitos à mão. O Almia automatiza o que é repetitivo e mantém o humano nos casos que exigem atenção, como o atendimento por telefone e o presencial.
 
 ## Validação
 
