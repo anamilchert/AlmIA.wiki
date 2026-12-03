@@ -1,6 +1,6 @@
 ## Variáveis de ambiente adicionadas (autenticação, CORS e monitoramento)
 
-Configuradas no Railway (serviço do back-end → Variables).
+Configuradas na Hostinger (Sites → Web Apps → app do back-end → Variáveis de ambiente).
 
 | Variável | Obrigatória | Descrição | Exemplo |
 |---|---|---|---|
@@ -10,7 +10,7 @@ Configuradas no Railway (serviço do back-end → Variables).
 | `NEW_RELIC_LICENSE_KEY` | Não* | Chave INGEST - LICENSE do New Relic. Sem ela, o agente de monitoramento não é iniciado. | (chave de 40 caracteres) |
 | `NEW_RELIC_APP_NAME` | Não* | Nome do app no painel do New Relic. | `almia-api` |
 | `NEW_RELIC_NO_CONFIG_FILE` | Não* | Configura o agente apenas por variáveis de ambiente. | `true` |
-| `NEW_RELIC_LOG` | Não* | Envia o log do agente para a saída padrão (visível nos logs do Railway). | `stdout` |
+| `NEW_RELIC_LOG` | Não* | Envia o log do agente para a saída padrão (visível nos logs de execução da Hostinger). | `stdout` |
 
 \* Necessárias apenas para ativar o monitoramento.
 
@@ -43,7 +43,7 @@ node scripts/redefinirSenha.js email@exemplo.com "nova-senha"
 2. O login em `almia.pro` funciona.
 3. O app `almia-api` aparece em APM & Services no New Relic.
 
-### Back-end (Railway)
+### Back-end (Hostinger))
 
 | Variável | Uso |
 |---|---|
