@@ -35,4 +35,4 @@ Projeto validado com a clínica parceira Clínica Doutor Ortopedia.
 | Mensageria | WhatsApp Cloud API (Meta), n8n |
 | Testes | Jest (back-end), Vitest e Testing Library (front-end) |
 | Qualidade | GitHub Actions, SonarCloud |
-| Hospedagem | Hostinger (front-end), Railway (back-end) |
+| Hospedagem | Hostinger |
