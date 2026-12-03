@@ -5,7 +5,7 @@
 | Monorepo com `client/` e `server/` | Um único repositório, um pipeline, histórico unificado. |
 | Back-end em camadas (rotas, controllers, services, models) | Separação de responsabilidades e facilidade de teste. |
 | MongoDB Atlas | Conversas guardam listas de mensagens; documentos aninhados combinam com esse modelo. |
-| Front-end na Hostinger e back-end no Railway | Plataformas permitidas pelas diretrizes do curso; Vercel e Netlify estão vetadas. |
+| Front-end e back-end na Hostinger | Os dois no mesmo provedor, dentro do plano de hospedagem contratado (Web Apps com Node.js e Express). O back-end foi migrado do Railway em dezembro de 2026. Vercel e Netlify estão vetadas pelas diretrizes do curso. |
 | n8n apenas como porta de entrada do WhatsApp | Facilita a verificação do webhook da Meta; toda a regra de negócio permanece no back-end. |
 | Prompt da IA dentro do `openaiService.js` | Mantém o prompt junto das ferramentas de agenda que ele usa. |
 | A IA sempre responde e não se identifica como IA | Decisão de produto validada com a clínica: a conversa deve fluir como atendimento normal. |
