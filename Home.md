@@ -3,7 +3,6 @@
 CRM com inteligência artificial para clínicas. Recebe as mensagens dos pacientes pelo WhatsApp, responde e agenda consultas com IA, e passa a conversa para um atendente humano quando necessário.
 
 **Produção:** https://almia.pro
-**API:** https://almia-production-e21b36f4.up.railway.app
 **Repositório:** https://github.com/anamilchert/AlmIA
 
 ## Problema
