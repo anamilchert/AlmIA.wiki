@@ -12,7 +12,7 @@ Configuradas na Hostinger (Sites → Web Apps → app do back-end → Variáveis
 | `NEW_RELIC_NO_CONFIG_FILE` | Não* | Configura o agente apenas por variáveis de ambiente. | `true` |
 | `NEW_RELIC_LOG` | Não* | Envia o log do agente para a saída padrão (visível nos logs de execução da Hostinger). | `stdout` |
 
-\* Necessárias apenas para ativar o monitoramento.
+\* Necessárias apenas para ativar o monitoramento. O agente exige Node.js 22.16 ou superior; em versões anteriores ele não inicia (o erro aparece nos logs, mas a API continua no ar).
 
 ### Gerar o `JWT_SECRET`
 ```bash
@@ -22,7 +22,7 @@ node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
 ### Variável do front-end (build)
 | Variável | Descrição |
 |---|---|
-| `VITE_API_URL` | URL pública do back-end, incorporada ao bundle na hora do build. Definida em `client/.env.production` e no passo de build do workflow `ci.yml`. Se estiver errada, o login não funciona. |
+| `VITE_API_URL` | URL pública do back-end (`https://almia.almia.pro`), incorporada ao bundle na hora do build. Precisa ter o mesmo valor em três lugares: `client/.env.production`, o passo de build do `ci.yml` e as variáveis de ambiente do app `almia.pro` na Hostinger. Se estiver errada, o login não funciona. |
 
 ### Primeiro acesso
 Não há cadastro pela interface. O primeiro usuário gestor é criado por script, com acesso ao banco:
@@ -39,11 +39,13 @@ node scripts/redefinirSenha.js email@exemplo.com "nova-senha"
 ```
 
 ### Verificação pós-deploy
-1. `GET https://<url-do-backend>/api/health` retorna `200` com `"banco": "conectado"`.
+1. `GET https://almia.almia.pro/api/health` retorna `200` com `"banco": "conectado"`.
 2. O login em `almia.pro` funciona.
 3. O app `almia-api` aparece em APM & Services no New Relic.
 
-### Back-end (Hostinger))
+### Back-end (Hostinger)
+
+Não é necessário cadastrar `PORT`.
 
 | Variável | Uso |
 |---|---|
@@ -61,7 +63,7 @@ node scripts/redefinirSenha.js email@exemplo.com "nova-senha"
 
 | Variável | Uso |
 |---|---|
-| `VITE_API_URL` | URL pública do back-end (`https://almia.almia.pro`), incorporada ao bundle na hora do build. Precisa ter o mesmo valor em três lugares: `client/.env.production`, o passo de build do `ci.yml` e as variáveis de ambiente do app `almia.pro` na Hostinger. Se estiver errada, o login não funciona. |
+| `VITE_API_URL` | URL do back-end (`https://almia.almia.pro`); fixada no build, nos três lugares descritos acima |
 
 ### Secrets do GitHub Actions
 
@@ -98,9 +100,10 @@ Crie `server/.env` com as variáveis do back-end e `client/.env` com `VITE_API_U
 
 O deploy é automático pelo GitHub Actions, no job **Deploy do front-end (Hostinger)**:
 
-1. O job `client` roda testes e `npm run build`, com `VITE_API_URL` apontando para o Railway.
+1. O job `client` roda testes e `npm run build`, com `VITE_API_URL` apontando para `https://almia.almia.pro`.
 2. O artefato `dist` é enviado por FTP para a pasta `public_html` (`FTP_DIR=./`).
 3. O arquivo `.htaccess` redireciona as rotas do React para o `index.html`.
+4. O app `almia.pro` na Hostinger também está ligado ao GitHub e reconstrói o front-end a cada push na `main` (raiz `client`, Vite, `npm run build`), lendo `VITE_API_URL` das variáveis do próprio app.
 
 O deploy só roda em push na `main`.
 
@@ -113,5 +116,4 @@ O deploy só roda em push na `main`.
 
 ## Reverter uma versão com problema
 
-- **Back-end:** no Railway, em Deployments, escolher o deploy anterior e clicar em Redeploy.
-- **Front-end:** reverter o commit na `main` (`git revert`) e dar push; o pipeline publica a versão anterior.
+- **Back-end e front-end:** reverter o commit na `main` (`git revert`) e dar push; a Hostinger reimplanta a versão anterior do back-end e o pipeline publica a do front-end.
