@@ -17,11 +17,11 @@
 <h4 dir="ltr" aria-level="6">Proteções da API</h4>
 <ul dir="ltr">
 <li><strong>CORS restrito</strong> às origens autorizadas (<code dir="ltr">almia.pro</code>, <code dir="ltr">www.almia.pro</code> e ambiente local de desenvolvimento), configurável por <code dir="ltr">CORS_ORIGINS</code>.</li>
-<li><strong>HTTPS</strong> no front (Hostinger) e no back-end (Railway).</li>
+<li><strong>HTTPS</strong> no front-end e no back-end (Hostinger).</li>
 <li><strong>Segredos somente em variáveis de ambiente</strong>, nunca no repositório.</li>
 <li>Varredura automática de segredos (GitGuardian) e análise estática de segurança (SonarCloud) nos PRs.</li>
 </ul>
-<h4 dir="ltr" aria-level="6">Variáveis de ambiente do back-end (Railway)</h4>
+<h4 dir="ltr" aria-level="6">Variáveis de ambiente do back-end (Hostinger)</h4>
 <div dir="ltr">
 Variável | Função
 -- | --
@@ -31,7 +31,7 @@ CORS_ORIGINS | Origens permitidas, separadas por vírgula (opcional; há padrão
 NEW_RELIC_LICENSE_KEY | Chave de ingestão do New Relic (sem ela o agente não inicia)
 NEW_RELIC_APP_NAME | Nome do app no painel (almia-api)
 NEW_RELIC_NO_CONFIG_FILE | true, para configurar só por variáveis de ambiente
-NEW_RELIC_LOG | stdout, para o log do agente sair no Railway
+NEW_RELIC_LOG | stdout, para o log do agente sair nos logs de execução da Hostinger
 
 </div>
 <hr>
