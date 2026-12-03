@@ -61,7 +61,7 @@ node scripts/redefinirSenha.js email@exemplo.com "nova-senha"
 
 | Variável | Uso |
 |---|---|
-| `VITE_API_URL` | URL do back-end; fixada no build pelo pipeline |
+| `VITE_API_URL` | URL pública do back-end (`https://almia.almia.pro`), incorporada ao bundle na hora do build. Precisa ter o mesmo valor em três lugares: `client/.env.production`, o passo de build do `ci.yml` e as variáveis de ambiente do app `almia.pro` na Hostinger. Se estiver errada, o login não funciona. |
 
 ### Secrets do GitHub Actions
 
