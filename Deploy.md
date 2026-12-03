@@ -84,12 +84,15 @@ npm run dev
 
 Crie `server/.env` com as variáveis do back-end e `client/.env` com `VITE_API_URL=http://localhost:5000`. O back-end sobe na porta 5000.
 
-## Back-end no Railway
+## Back-end na Hostinger
 
-1. Conectar o repositório ao serviço no Railway, com o diretório raiz `server`.
-2. Cadastrar as variáveis de ambiente da tabela acima.
-3. O Railway executa `npm start` (`node server.js`) a cada push na `main`.
-4. Conferir `GET /api/health`, que deve responder `{"status":"ok"}`.
+1. Em Sites → Web Apps → Criar site, escolher Web App e importar o repositório do GitHub (branch `main`), com o domínio `almia.almia.pro`.
+2. Configurar a compilação: predefinição Express, Node.js 22.x, diretório raiz `server`, gerenciador `npm` e arquivo de entrada `server.js`.
+3. Cadastrar as variáveis de ambiente das tabelas acima.
+4. Conferir se o MongoDB Atlas aceita conexões da Hostinger (Network Access).
+5. A cada push na `main`, a Hostinger reimplanta o back-end. Depois de alterar uma variável, usar Reimplantar em Implantações para ela valer.
+6. Conferir `GET /api/health`, que deve responder `{"status":"ok","banco":"conectado"}`.
+7. Atualizar no n8n a URL do webhook para `https://almia.almia.pro/api/whatsapp/webhook`.
 
 ## Front-end na Hostinger
 
